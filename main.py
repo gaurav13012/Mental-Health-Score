@@ -1,15 +1,17 @@
-import pandas as pd
-import joblib
-from fastapi import FastAPI
-from pydantic import BaseModel , Field
-model = joblib.load('Mental_Health_Model.pkl')
+from pathlib import Path
 from typing import Literal
-from fastapi.middleware.cors import CORSMiddleware 
+
+import joblib
+import pandas as pd
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+BASE_DIR = Path(__file__).resolve().parent
+model = joblib.load(BASE_DIR / "Mental_Health_Model.pkl")
 
 app = FastAPI()
-app.mount("/static", StaticFiles(directory="."), name="static")
 
 
 app.add_middleware(
@@ -21,7 +23,7 @@ app.add_middleware(
 
 class StudentData(BaseModel):
      Age                       : int = Field(..., ge=10, le=100)
-     Gender                    : Literal['Male','Female ']
+     Gender                    : Literal['Male', 'Female']
      Country                   : str
      Academic_Level            : Literal['Undergraduate', 'Graduate', 'High School']  
      Most_Used_Platform        : Literal['Facebook', 'LinkedIn', 'Instagram', 'Snapchat', 'Twitter',  'YouTube', 'TikTok', 'LINE', 'KakaoTalk', 'VKontakte', 'WhatsApp', 'WeChat']
@@ -44,11 +46,23 @@ class PredictionResponse(BaseModel):
 
 @app.get('/')
 def greet():
-    return FileResponse("index.html")
+    return FileResponse(BASE_DIR / "index.html")
+
+
+@app.get('/static/style.css')
+def serve_css():
+    return FileResponse(BASE_DIR / "style.css")
+
+
+@app.get('/static/script.js')
+def serve_js():
+    return FileResponse(BASE_DIR / "script.js")
+
+
 @app.post('/predict',response_model = PredictionResponse)
 def predict(data: StudentData):
     top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
-    country_group = data.Country if data.Country in top_countries else "Others"
+    country_group = data.Country if data.Country in top_countries else "Other"
     input_row = pd.DataFrame([{
         'Age'                              : data.Age,
         'Gender'                           : data.Gender,

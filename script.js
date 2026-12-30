@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "/predict";
 const TEXT_FIELDS = ["Gender", "Country", "Academic_Level", "Most_Used_Platform", "Purpose_Of_Use", "Stress_Level"];
 
 const form = document.getElementById("form");
@@ -76,7 +76,7 @@ form.addEventListener("submit", async event => {
       });
       return showError(lines.join("\n"));
     }
-    if (!response.ok) return showError(`The server returned error ${response.status}. Check the Uvicorn terminal.`);
+    if (!response.ok) return showError(`The server returned error ${response.status}. Please try again.`);
 
     // The key's spelling matches the backend's response model
     const score = body?.predicted_mental_healtgh_score;
@@ -86,7 +86,7 @@ form.addEventListener("submit", async event => {
   } catch (error) {
     showError(error.name === "TimeoutError"
       ? "The server took too long to reply. Try again."
-      : "Couldn’t get a reply from the API. Check that Uvicorn is running on port 8000, and look for errors in its terminal.");
+      : "Couldn’t get a reply from the API. Please try again.");
   } finally {
     fieldsets.forEach(f => f.disabled = false);
     button.disabled = false;
