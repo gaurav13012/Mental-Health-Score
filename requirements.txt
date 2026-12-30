@@ -1,7 +1,7 @@
 uvicorn
-FastApi
-Pydantic
-Joblib
-pandas
-scikit-learn 
-
+fastapi
+pydantic
+joblib==1.6.0
+numpy==2.6.0
+pandas==3.1.2
+scikit-learn==1.10.0
