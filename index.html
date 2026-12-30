@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Mental Health Score</title>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Student mental health score</h1>
+      <p>Describe a typical day and get the model’s estimate.</p>
+    </header>
+
+    <div class="layout">
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>About you</legend>
+          <label>Age<input name="Age" type="number" min="10" max="100" step="1" required></label>
+          <!-- "Female " keeps the trailing space the backend expects -->
+          <label>Gender<select name="Gender" required><option value="">Select</option><option value="Male">Male</option><option value="Female ">Female</option></select></label>
+          <label>Country<input name="Country" list="countries" required></label>
+          <datalist id="countries"><option>India<option>USA<option>Canada<option>Australia<option>UK<option>Germany<option>Mexico<option>Turkey<option>France<option>Other</datalist>
+          <label>Academic level<select name="Academic_Level" required><option value="">Select</option><option>High School<option>Undergraduate<option>Graduate</select></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Social media</legend>
+          <label>Most used platform<select name="Most_Used_Platform" required><option value="">Select</option><option>Instagram<option>YouTube<option>WhatsApp<option>Facebook<option>Snapchat<option>TikTok<option>Twitter<option>LinkedIn<option>LINE<option>KakaoTalk<option>VKontakte<option>WeChat</select></label>
+          <label>Purpose of use<select name="Purpose_Of_Use" required><option value="">Select</option><option>Networking<option>Education<option>Entertainment<option>News</select></label>
+          <label>Daily usage (hours)<input name="Avg_Daily_Usage_Hours" type="number" min="0" max="24" step="any" required></label>
+          <label>Phone unlocks per day<input name="Daily_Unlocks" type="number" min="0" step="any" required></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Daily routine</legend>
+          <label>Study (hours)<input name="Study_Hours" type="number" min="0" max="24" step="any" required></label>
+          <label>Physical activity (hours)<input name="Physical_Activity_Hours" type="number" min="0" max="24" step="any" required></label>
+          <label>Sleep per night (hours)<input name="Sleep_Hours_Per_Night" type="number" min="0" max="24" step="any" required></label>
+          <label>Stress level<select name="Stress_Level" required><option value="">Select</option><option>Low<option>Medium<option>High<option>Very High</select></label>
+        </fieldset>
+
+        <button id="submit" type="submit">Predict score</button>
+      </form>
+
+      <aside id="result" aria-live="polite">
+        <div data-view="empty">
+          <h2>Your result</h2>
+          <p>Fill in all the fields, then select “Predict score”.</p>
+        </div>
+        <div data-view="loading" hidden>
+          <div class="spinner"></div>
+          <p>Predicting your score…</p>
+        </div>
+        <div data-view="success" hidden>
+          <h2>Predicted score</h2>
+          <p id="score"></p>
+          <p>This is a model’s estimate, not a diagnosis.</p>
+        </div>
+        <div data-view="error" hidden>
+          <h2>No score yet</h2>
+          <p id="error"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
